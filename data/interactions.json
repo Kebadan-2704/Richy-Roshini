@@ -1,0 +1,36 @@
+{
+  "bellsCount": 0,
+  "poll1Counts": [
+    0,
+    0
+  ],
+  "poll2Counts": [
+    0,
+    0
+  ],
+  "cakeCounts": [
+    0,
+    0,
+    0
+  ],
+  "lanterns": [
+    {
+      "id": "l-1795781645535",
+      "text": "Hello",
+      "x": 15,
+      "y": 12
+    }
+  ],
+  "treeLeaves": [
+    {
+      "id": "t-1795781630455",
+      "initials": "D",
+      "color": "#E9DDF0",
+      "x": 36,
+      "y": 38
+    }
+  ],
+  "songRequests": [],
+  "timeCapsules": [],
+  "signatures": []
+}

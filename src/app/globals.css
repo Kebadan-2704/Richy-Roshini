@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-great-vibes: 'Great Vibes', cursive, serif;
+  --font-cinzel: 'Cinzel', serif;
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+
+  --color-pastel-lilac: #DCC9E8;
+  --color-soft-lavender: #E9DDF0;
+  --color-light-lilac: #F3ECF7;
+  --color-pearl-white: #FFFCFE;
+  --color-deep-plum: #322337;
+  --color-muted-mauve: #6B4D6E;
+  --color-champagne-gold: #8E6A3C;
+  --color-soft-grey: #5E5663;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  font-family: var(--font-inter);
+  background-color: #FFFCFE;
+  color: #322337;
+}
+
+/* Global Visible Focus Indicators for Accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #8E6A3C !important;
+  outline-offset: 2px !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F3ECF7;
+}
+::-webkit-scrollbar-thumb {
+  background: #A78BAE;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6B4D6E;
+}
+
+/* Glassmorphism & Luxury Cards */
+.glass-lilac {
+  background: rgba(255, 252, 254, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 201, 232, 0.7);
+}
+
+.glass-floating {
+  background: rgba(255, 252, 254, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(199, 167, 123, 0.45);
+  box-shadow: 0 16px 36px -10px rgba(50, 35, 55, 0.14);
+}
+
+.luxury-card {
+  background: #FFFCFE;
+  border: 1px solid rgba(220, 201, 232, 0.7);
+  box-shadow: 0 12px 32px -8px rgba(73, 54, 79, 0.08);
+}
+
+.luxury-card-gold {
+  background: #FFFCFE;
+  border: 1px solid rgba(199, 167, 123, 0.45);
+  box-shadow: 0 16px 40px -12px rgba(73, 54, 79, 0.1);
+}
+
+/* High-Contrast Readable Gold Foil Heading Accent (zero white washout) */
+.text-gold-foil {
+  background: linear-gradient(135deg, #563D1C 0%, #8E6A3C 50%, #70522A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-lilac-gradient {
+  background: linear-gradient(135deg, #322337 0%, #49364F 55%, #6B4D6E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-foil-gradient {
+  background: linear-gradient(135deg, #563D1C 0%, #8E6A3C 45%, #A67F4B 60%, #563D1C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-foil-metallic {
+  background: linear-gradient(135deg, #4E3516 0%, #7D5A2A 28%, #9C7238 48%, #B88B4B 54%, #825E2C 74%, #4E3516 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(50, 35, 55, 0.1));
+}
+
+/* 3D Envelope Perspective */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Master Royal Wedding Atmosphere (translucent so site-wide rose video shines through) */
+.royal-bg {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(220, 201, 232, 0.18) 0%, transparent 65%),
+    radial-gradient(circle at 10% 20%, rgba(199, 167, 123, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(220, 201, 232, 0.16) 0%, transparent 45%);
+}
+
+.royal-silk-texture {
+  background-image: radial-gradient(rgba(199, 167, 123, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.ornate-gold-border {
+  border: 1px solid rgba(199, 167, 123, 0.65);
+  box-shadow:
+    0 0 0 4px rgba(255, 252, 254, 0.9),
+    0 0 0 5px rgba(199, 167, 123, 0.4),
+    0 20px 40px -15px rgba(50, 35, 55, 0.14);
+}
+
+.gold-glow {
+  box-shadow: 0 0 25px rgba(199, 167, 123, 0.35);
+}
+
+.invitation-stage {
+  background:
+    radial-gradient(circle at 50% 20%, rgba(220, 201, 232, 0.55) 0%, rgba(243, 236, 247, 0.85) 45%, rgba(233, 221, 240, 0.92) 100%),
+    radial-gradient(circle at 10% 15%, rgba(199, 167, 123, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(199, 167, 123, 0.2) 0%, transparent 40%),
+    #FAF7FC;
+}
+
+.royal-parchment-card {
+  background: #FFFDF9;
+  border-radius: 1.75rem;
+  box-shadow:
+    0 0 0 1px rgba(199, 167, 123, 0.7),
+    0 0 0 5px rgba(255, 253, 249, 0.96),
+    0 0 0 7px rgba(199, 167, 123, 0.38),
+    0 24px 55px -15px rgba(50, 35, 55, 0.18),
+    0 10px 22px -5px rgba(199, 167, 123, 0.15);
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Richy & Dr. Roshini | Wedding Invitation",
+  "short_name": "Richy & Roshini",
+  "description": "Royal Wedding Digital Invitation for Richy John Samuel & Dr. Roshini on 28 January 2027 at TKV Palani Mahal, Coimbatore.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7FC",
+  "theme_color": "#DCC9E8",
+  "icons": [
+    {
+      "src": "/icon-couple.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "32x32",
+      "type": "image/x-icon"
+    }
+  ]
+}
