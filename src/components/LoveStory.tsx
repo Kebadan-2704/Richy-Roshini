@@ -7,13 +7,16 @@ import { weddingData } from "@/config/weddingData";
 
 export default function LoveStory() {
   return (
-    <section id="story" className="py-16 sm:py-20 px-4 bg-pearl/65 relative overflow-hidden royal-bg scroll-mt-24">
+    <section
+      id="story"
+      className="py-16 sm:py-20 px-4 bg-pearl/65 relative overflow-hidden royal-bg scroll-mt-24"
+    >
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lilac-100 border border-gold-300 text-lilac-950 text-xs font-cinzel tracking-widest uppercase mb-3 shadow-sm font-semibold">
-            <BookOpen className="w-3.5 h-3.5 text-gold-700" />
-            Our Sacred Journey
+            <BookOpen className="w-3.5 h-3.5 text-gold-700" aria-hidden="true" />
+            Our Journey
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-bold text-lilac-950 leading-tight px-2">
             &ldquo;Every Love Story Is Beautiful,
@@ -33,7 +36,10 @@ export default function LoveStory() {
 
         {/* Timeline Sequence */}
         <div className="relative">
-          <div className="hidden md:block absolute left-1/2 top-4 bottom-4 w-[2px] bg-gradient-to-b from-gold-300 via-lilac-300 to-gold-400 -translate-x-1/2" />
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute left-1/2 top-4 bottom-4 w-[2px] bg-gradient-to-b from-gold-300 via-lilac-300 to-gold-400 -translate-x-1/2"
+          />
 
           <div className="space-y-10 md:space-y-14">
             {weddingData.story.map((milestone, idx) => {
@@ -47,9 +53,12 @@ export default function LoveStory() {
                     isEven ? "md:flex-row-reverse" : ""
                   }`}
                 >
-                  {/* Timeline Node Badge */}
-                  <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-cream border-2 border-gold-500 items-center justify-center shadow-luxury z-10">
-                    <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-gold-500 to-gold-300 flex items-center justify-center">
+                  {/* Timeline Node Badge — high-contrast gold-700 tile */}
+                  <div
+                    aria-hidden="true"
+                    className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-cream border-2 border-gold-600 items-center justify-center shadow-luxury z-10"
+                  >
+                    <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-gold-800 to-gold-600 flex items-center justify-center">
                       <Heart className="w-3.5 h-3.5 fill-white text-white" />
                     </div>
                   </div>
@@ -59,27 +68,28 @@ export default function LoveStory() {
                     initial={{ opacity: 0, x: isEven ? 24 : -24 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: "-60px" }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: 0.45 }}
                     className="w-full md:w-1/2"
                   >
                     <div className="royal-parchment-card p-6 sm:p-8 relative">
-                      <div className="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-gold-200/70">
-                        <span className="font-cinzel text-xs tracking-[0.2em] text-gold-700 font-bold uppercase">
-                          {milestone.year || `Chapter ${idx + 1}`}
-                        </span>
-                        {milestone.tag && (
-                          <span className="text-[11px] font-cinzel font-semibold bg-lilac-100 text-lilac-950 px-3 py-0.5 rounded-full border border-lilac-300">
-                            {milestone.tag}
-                          </span>
-                        )}
-                      </div>
+                      {(milestone.year || milestone.tag) && (
+                        <div className="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-gold-200/70">
+                          {milestone.year && (
+                            <span className="font-cinzel text-xs tracking-[0.2em] text-gold-700 font-bold uppercase">
+                              {milestone.year}
+                            </span>
+                          )}
+                          {milestone.tag && (
+                            <span className="text-xs font-cinzel font-semibold bg-lilac-100 text-lilac-950 px-3 py-0.5 rounded-full border border-lilac-300">
+                              {milestone.tag}
+                            </span>
+                          )}
+                        </div>
+                      )}
 
-                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-lilac-950 mb-1">
+                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-lilac-950 mb-2">
                         {milestone.title}
                       </h3>
-                      <p className="font-serif italic text-sm text-gold-700 font-semibold mb-3">
-                        {milestone.subtitle}
-                      </p>
                       <p className="font-sans text-xs sm:text-sm text-lilac-900 leading-relaxed">
                         {milestone.description}
                       </p>
@@ -91,7 +101,7 @@ export default function LoveStory() {
                     initial={{ opacity: 0, scale: 0.97 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true, margin: "-60px" }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: 0.45 }}
                     className="w-full md:w-1/2"
                   >
                     <div
@@ -110,10 +120,6 @@ export default function LoveStory() {
                           loading="lazy"
                           className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                         />
-                        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-lilac-950/80 to-transparent pointer-events-none" />
-                        <div className="absolute bottom-3 left-3 right-3 text-pearl text-xs font-serif italic text-center drop-shadow">
-                          {milestone.subtitle}
-                        </div>
                       </div>
                     </div>
                   </motion.div>

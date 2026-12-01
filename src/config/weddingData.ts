@@ -18,34 +18,34 @@ export interface GalleryPhoto {
   featured?: boolean;
 }
 
+const DEFAULT_SITE_URL = "https://richy-roshini.wedding";
+
 export const weddingData = {
   couple: {
     groom: {
       fullName: "Richy John Samuel",
       shortName: "Richy",
-      profession: "Senior Manager, Target",
+      profession: "Product Manager",
       father: "Mr. Ebenezer Nehamiah A",
       fatherTitle: "Retd. Headmaster",
       mother: "Mrs. Daisy Rani A",
-      motherTitle: "Teacher, CCMAGGHS School, Coimbatore",
+      motherTitle: "Teacher",
       location: "Coimbatore",
-      parentsCombined: "Mr. Ebenezer Nehamiah A (Retd. HM) & Mrs. Daisy Rani A (Teacher, CCMAGGHS School), Coimbatore",
-      image: "/images/couple/groom.jpg",
+      parentsCombined: "Mr. Ebenezer Nehamiah A & Mrs. Daisy Rani A, Coimbatore",
     },
     bride: {
-      fullName: "Dr Roshini",
-      shortName: "Dr. Roshini",
-      profession: "Head of Department – Physiotherapy, Kinder Trust",
+      fullName: "Roshini",
+      shortName: "Roshini",
+      profession: "Physiotherapist",
       father: "Mr. Loganathan R",
       mother: "Mrs. Kumudha L",
       location: "Coonoor",
-      parentsCombined: "D/o Mr. Loganathan R & Mrs. Kumudha L, Coonoor",
-      image: "/images/couple/bride.jpg",
+      parentsCombined: "Mr. Loganathan R & Mrs. Kumudha L, Coonoor",
     },
     tagline: "Two hearts, one beautiful journey, blessed by God.",
     subtext: "A celebration of love, faith and forever.",
     monogram: "R & R",
-    togetherHeroImage: "/images/couple/couple_hero.jpg",
+    togetherHeroImage: "/images/couple/hero.webp",
   },
 
   invitationWording: {
@@ -55,24 +55,6 @@ export const weddingData = {
     celebrationText: "Together with our families, invite you to celebrate their wedding",
     closingThankYou:
       "With grateful hearts, we look forward to celebrating this beautiful beginning with you.",
-    tamil: {
-      benediction: "இறைவனின் திருவருளால்",
-      solicitation:
-        "கோயம்புத்தூர், திரு. எபினேசர் நெகேமியா A (ஓய்வுபெற்ற தலைமையாசிரியர்) மற்றும் திருமதி. டெய்சி ராணி A (ஆசிரியை, CCMAGGHS பள்ளி) ஆகிய நாங்கள், எங்களது அன்பு மகன்",
-      groomName: "செல்வன். ரிச்சி ஜான் சாமுவேல்",
-      groomProfession: "(முதுநிலை மேலாளர், Target)",
-      connector: "மற்றும்",
-      brideName: "செல்வி. மரு. ரோஷினி",
-      brideProfession: "(துறைத் தலைவர் – பிசியோதெரபி, Kinder Trust)",
-      brideParents: "குன்னூர், திரு. லோகநாதன் R & திருமதி. குமுதா L ஆகியோரின் அன்பு மகள்",
-      marriageAnnouncement: "ஆகியோரின் புனித திருமண விழாவிற்கு தங்களை அன்போடு அழைக்கிறோம்.",
-      dateTimeVenue:
-        "2027 ஜனவரி 28, வியாழக்கிழமை | மாலை 5:00 மணி முதல் | TKV பழனி மஹால், மேட்டுப்பாளையம் – அன்னூர் ரோடு, கோயம்புத்தூர்",
-      solemnization:
-        "திருமணத்தை நடத்தி வைப்பவர்: அருள்திரு. வசந்த் சத்யநாதன் (Trinity Prayer House, மதுக்கரை)\nமுன்னிலையில்: போதகர். P. கிறிஸ்டோபர் (Miracle AG Church, வெலிங்டன்)",
-      reception: "திருமணத்தைத் தொடர்ந்து அதே வளாகத்தில் வரவேற்பு நடைபெறும்.",
-      compliments: "அன்புடன் நல்வரவேற்கும்: லிடியா கிரேஸ் பிரிஸ்ஸில்லா - ஷஜார் ஸ்டெலின், மரு. கேரன் சூசன்",
-    },
   },
 
   event: {
@@ -97,33 +79,31 @@ export const weddingData = {
       pincode: "641301",
       fullAddress:
         "TKV Palani Mahal, Mettupalayam – Annur Road, Pogalur/Belladi, Coimbatore district, Tamil Nadu 641301, India",
-      receptionInfo: "Reception follows immediately after the wedding ceremony at the same premises.",
+      receptionInfo:
+        "Reception follows immediately after the wedding ceremony at the same premises.",
       mapsSearchUrl:
         "https://www.google.com/maps/search/?api=1&query=11.27803,76.9797",
       directionsUrl:
         "https://www.google.com/maps/dir/?api=1&destination=11.27803,76.9797",
       embedMapUrl:
-        "https://maps.google.com/maps?q=TKV+Palani+Mahal+Mettupalayam+Annur+Road+Pogalur+Coimbatore&ll=11.27803,76.9797&t=&z=16&ie=UTF8&iwloc=&output=embed",
-      image: "/images/venue/tkv_palani_mahal.jpg",
+        "https://maps.google.com/maps?q=TKV+Palani+Mahal+Mettupalayam+Annur+Road+Pogalur+Coimbatore&ll=11.27803,76.9797&t=m&z=16&ie=UTF8&iwloc=&output=embed",
       streetView360Url:
         "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.27803,76.9797",
-      transit: {
-        airport: { name: "Coimbatore International Airport (CJB)", distance: "~38 km" },
-        railwayJunction: { name: "Coimbatore Junction Railway Station (CBE)", distance: "~40 km" },
-        mettupalayamStation: { name: "Mettupalayam Railway Station (MTP)", distance: "~10 km" },
-      },
+      latitude: 11.27803,
+      longitude: 76.9797,
     },
     officiants: {
       solemnizedBy: "Rev. Vasanth Sathyanathan",
       solemnizedByChurch: "Trinity Prayer House, Madukkarai",
-      solemnizedByImage: "/images/pastors/rev_vasanth.jpg",
+      solemnizedByImage: "/images/pastors/rev_vasanth.webp",
       presenceOf: "Pastor P. Christopher",
       presenceOfChurch: "Miracle AG Church, Wellington",
-      presenceOfImage: "/images/pastors/pastor_christopher.jpg",
+      presenceOfImage: "/images/pastors/pastor_christopher.webp",
     },
     compliments: [
       { name: "Lydia Grace Priscilla - Shajar Stelin" },
       { name: "Dr. Keran Susan" },
+      { name: "Sanjay Samuel" },
     ],
   },
 
@@ -147,131 +127,91 @@ export const weddingData = {
   story: [
     {
       id: "beginning",
-      year: "Chapter I",
-      tag: "Nilgiri Hills",
-      title: "Misty Mountain Roots • Coonoor",
-      subtitle: "Where Dr. Roshini's Journey Began",
+      title: "About Bride",
+      subtitle: "",
       description:
-        "Growing up in the serene Nilgiri hills of Coonoor surrounded by tea gardens and Christian values, Dr. Roshini's path of healing and compassionate service was nurtured in faith and family warmth.",
-      image: "/images/couple/bride_child.jpg",
+        "Physiotherapist by profession. Raised in Ooty. Loves singing, travelling, and endless coffees.",
+      image: "/images/couple/bride_child.webp",
       aspect: "portrait",
     },
     {
       id: "first-conversation",
-      year: "Chapter II",
-      tag: "Coimbatore Heritage",
-      title: "Leadership & Family Legacy",
-      subtitle: "Richy's Heart for Service",
+      title: "About Groom",
+      subtitle: "",
       description:
-        "Son of Headmaster Ebenezer Nehamiah and Teacher Daisy Rani in Coimbatore, Richy's journey has always been anchored in integrity, kindness, and deep devotion to family and church community.",
-      image: "/images/couple/groom_child.jpg",
+        "Product Manager by profession. Raised in Coimbatore. Loves music, live jamming, travelling, and occasionally a coffee.",
+      image: "/images/couple/groom_child.webp",
       aspect: "portrait",
     },
     {
       id: "journey",
-      year: "Chapter III",
-      tag: "Guided by Grace",
-      title: "When Two Paths Converged",
-      subtitle: "Shared Faith, Purpose & Laughter",
+      title: "From Hello to Forever!!",
+      subtitle: "",
       description:
-        "From their first conversations, shared values, faith in Christ, and mutual respect flowed effortlessly—blossoming through laughter, quiet prayers, and joyful companionship.",
-      image: "/images/gallery/couple_selfie.jpg",
+        "What began as a simple conversation soon blossomed into a beautiful connection. We found comfort in each other, compatibility in our differences, and love in the little things. With our families' blessings, we are ready to begin our forever on January 28th, building a cosy home filled with shared dreams, endless love and laughter.",
+      image: "/images/gallery/couple_selfie.webp",
       aspect: "portrait",
-    },
-    {
-      id: "promise",
-      year: "Chapter IV",
-      tag: "A Sacred Vow",
-      title: "Walking Hand in Hand",
-      subtitle: "Saying Yes to Forever",
-      description:
-        "Surrounded by the warmth of both families, the prayers of elders, and God's abundant grace, Richy and Roshini committed to walk through every season of life side by side.",
-      image: "/images/gallery/couple_stroll.jpg",
-      aspect: "landscape",
-    },
-    {
-      id: "forever",
-      year: "Chapter V",
-      tag: "28 January 2027",
-      title: "Our Forever Begins",
-      subtitle: "Two Hearts United As One",
-      description:
-        "At TKV Palani Mahal, Richy John Samuel and Dr. Roshini unite in holy matrimony before God and their loved ones—a sacred beginning to a lifetime of love, grace, and service.",
-      image: "/images/gallery/couple_traditional_gaze.jpg",
-      aspect: "landscape",
     },
   ] as Milestone[],
 
   gallery: [
     {
       id: "photo-1",
-      title: "A Covenant of Joy",
-      caption: "Sharing a tender moment in traditional silk and ivory elegance before the big day.",
-      src: "/images/gallery/couple_traditional_gaze.jpg",
+      title: "Richy John Samuel & Roshini outdoors",
+      caption: "",
+      src: "/images/gallery/couple_traditional_gaze.webp",
       aspect: "landscape",
-      featured: true,
     },
     {
       id: "photo-2",
-      title: "Warmth & Companionship",
-      caption: "Sharing radiant smiles on a festive afternoon together.",
-      src: "/images/gallery/couple_smiling.jpg",
+      title: "Richy & Roshini smiling portrait",
+      caption: "",
+      src: "/images/gallery/couple_smiling.webp",
       aspect: "portrait",
     },
     {
       id: "photo-3",
-      title: "Pastel Lilac Harmony",
-      caption: "Richy & Dr. Roshini capturing timeless warmth in pastel elegance.",
-      src: "/images/gallery/couple_navy_lilac.jpg",
-      aspect: "portrait",
+      title: "Richy & Roshini joyful portrait",
+      caption: "",
+      src: "/images/gallery/couple_sunglasses.webp",
+      aspect: "square",
     },
     {
       id: "photo-4",
-      title: "The Groom • Richy John Samuel",
-      caption: "Senior Manager at Target, anchored in family heritage, service, and faith.",
-      src: "/images/couple/groom.jpg",
+      title: "Richy & Roshini festive attire",
+      caption: "",
+      src: "/images/gallery/couple_ivory_maroon.webp",
       aspect: "portrait",
     },
     {
       id: "photo-5",
-      title: "The Bride • Dr. Roshini",
-      caption: "Head of Department – Physiotherapy at Kinder Trust, dedicated to healing and care.",
-      src: "/images/couple/bride.jpg",
+      title: "Richy & Roshini outdoor memory",
+      caption: "",
+      src: "/images/gallery/couple_outdoor_smile.webp",
       aspect: "portrait",
     },
     {
       id: "photo-6",
-      title: "Grace & Gentleness",
-      caption: "Dr. Roshini in timeless ivory grace.",
-      src: "/images/gallery/roshini_classic.jpg",
-      aspect: "portrait",
-    },
-    {
-      id: "photo-7",
-      title: "Burgundy Tailored Elegance",
-      caption: "Richy John Samuel dressed for celebratory milestones.",
-      src: "/images/gallery/richy_burgundy.jpg",
-      aspect: "portrait",
-    },
-    {
-      id: "photo-8",
-      title: "Together in Grace",
-      caption: "Joyful moments leading up to 28 January 2027.",
-      src: "/images/gallery/couple_selfie.jpg",
+      title: "Richy & Roshini selfie together",
+      caption: "",
+      src: "/images/gallery/couple_selfie.webp",
       aspect: "portrait",
     },
   ] as GalleryPhoto[],
 
   dressCode: {
-    theme: "Pastel Elegance & Festive Formal",
+    theme: "Shades of Blue & Festive Formal",
     description:
-      "Guests are invited to dress in harmony with our romantic pastel aesthetic. Soft tones of lilac, lavender, champagne gold, sage, and festive traditional or formal attire are warmly welcomed.",
+      "We would love to see our guests embrace the palette below. But please remember that your comfort is what matters the most to us! Feel free to wear whatever makes you feel fantastic!",
     palette: [
-      { name: "Pastel Lilac", hex: "#DCC9E8", note: "Primary Wedding Hue" },
-      { name: "Soft Lavender", hex: "#E9DDF0", note: "Romantic Neutral" },
-      { name: "Champagne Gold", hex: "#C7A77B", note: "Regal Accent" },
-      { name: "Muted Mauve", hex: "#A78BAE", note: "Warm Contrast" },
-      { name: "Pearl White", hex: "#FFFCFE", note: "Crisp & Classic" },
+      { name: "Midnight Navy", hex: "#0F2547", note: "Deepest Regal Blue" },
+      { name: "Royal Cobalt", hex: "#1E408A", note: "Bold Evening Blue" },
+      { name: "Sapphire Blue", hex: "#2B5B84", note: "Classic Tailored Tone" },
+      { name: "Cerulean Blue", hex: "#3B76B8", note: "Vibrant Ocean Shade" },
+      { name: "Cornflower Blue", hex: "#6B93D6", note: "Soft Ceremonial" },
+      { name: "Periwinkle Blue", hex: "#8CAEE3", note: "Delicate Blue-Lavender" },
+      { name: "Powder Blue", hex: "#ADC8EA", note: "Serene Pastel" },
+      { name: "Ice Sky Blue", hex: "#DCEAF7", note: "Crisp Daylight" },
     ],
   },
 
@@ -297,38 +237,19 @@ export const weddingData = {
   rsvp: {
     whatsappNumber: "+919791737727",
     displayNumber: "+91 97917 37727",
-    rsvpDeadline: "Kindly respond at your earliest convenience",
-    defaultMessageTemplate: (name: string, guests: number, status: string, notes?: string) =>
-      `Hello! We are ${
-        status === "attending" ? "joyfully confirming" : "regretfully declining"
-      } our attendance for the wedding of Richy John Samuel & Dr Roshini on 28 January 2027.\n\n` +
-      `Guest Name: ${name}\n` +
-      `Number of Guests: ${guests}\n` +
-      `Attendance: ${status === "attending" ? "Joyfully Accepting (Attending)" : "Regretfully Declining"}\n` +
-      (notes ? `Message/Blessing: ${notes}\n` : "") +
-      `\nThank you!`,
   },
-
-  globalTimezones: [
-    { city: "Coimbatore (IST)", time: "5:00 PM", offset: "Ceremony Time", code: "IND" },
-    { city: "Dubai (GST)", time: "3:30 PM", offset: "-1.5 hrs", code: "UAE" },
-    { city: "London (GMT)", time: "11:30 AM", offset: "-5.5 hrs", code: "UK" },
-    { city: "Minneapolis / Chicago (CST)", time: "5:30 AM", offset: "-11.5 hrs", code: "USA" },
-    { city: "Singapore (SGT)", time: "7:30 PM", offset: "+2.5 hrs", code: "SGP" },
-  ],
 
   music: {
     title: "A Thousand Years",
-    artist: "Romantic Orchestral Instrumental",
-    src: "/audio/invitation_preview.mp3",
-    note: "Volume and playback are user-controlled. Designed for a peaceful, immersive experience.",
+    artist: "Instrumental Background Score",
+    src: "/audio/a-thousand-years.mp3",
   },
 
   seo: {
     title: "Richy & Roshini | Wedding Invitation | 28 January 2027",
     description:
-      "With praise and thanksgiving to God, Richy John Samuel and Dr Roshini invite you to celebrate their wedding on Thursday, 28 January 2027 at TKV Palani Mahal, Coimbatore.",
-    url: "https://richy-roshini.wedding",
+      "With praise and thanksgiving to God, Richy John Samuel and Roshini invite you to celebrate their wedding on Thursday, 28 January 2027 at TKV Palani Mahal, Coimbatore.",
+    url: DEFAULT_SITE_URL,
     siteName: "Richy & Roshini Wedding Invitation",
     ogImage: "/images/og-wedding-preview.jpg",
     themeColor: "#DCC9E8",

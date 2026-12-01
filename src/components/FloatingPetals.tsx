@@ -17,11 +17,15 @@ interface Petal {
   flipSpeed: number;
 }
 
-export default function FloatingPetals() {
+interface FloatingPetalsProps {
+  paused?: boolean;
+}
+
+export default function FloatingPetals({ paused = false }: FloatingPetalsProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
-    // Respect reduced motion preference
+    if (paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const canvas = canvasRef.current;
@@ -29,7 +33,7 @@ export default function FloatingPetals() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
@@ -41,9 +45,7 @@ export default function FloatingPetals() {
     window.addEventListener("resize", handleResize);
 
     const isMobile = width < 768;
-    // Gentle, restrained ambient petal count so text & portraits remain unobstructed
-    const count = isMobile ? 10 : 18;
-
+    const count = isMobile ? 8 : 16;
     const colors = ["#DCC9E8", "#E9DDF0", "#C6A8D6", "#FFF8FD", "#DFCCA9"];
 
     const petals: Petal[] = [];
@@ -51,7 +53,6 @@ export default function FloatingPetals() {
       const typeRand = Math.random();
       const type: Petal["type"] =
         typeRand < 0.6 ? "rose" : typeRand < 0.85 ? "jasmine" : "sparkle";
-      // Keep petals gently along screen edges on desktop to leave center readable
       const edgeBand =
         !isMobile && i % 3 !== 0
           ? i % 2 === 0
@@ -139,8 +140,11 @@ export default function FloatingPetals() {
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", handleResize);
+      ctx.clearRect(0, 0, width, height);
     };
-  }, []);
+  }, [paused]);
+
+  if (paused) return null;
 
   return (
     <canvas

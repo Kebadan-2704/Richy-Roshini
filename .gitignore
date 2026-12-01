@@ -27,3 +27,9 @@ Thumbs.db
 # Temporary files
 _temp_frames/
 *.tsbuildinfo
+
+# firebase
+.firebase/
+firebase-debug.log*
+*service-account*.json
+*firebase-adminsdk*.json

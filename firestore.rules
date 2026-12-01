@@ -1,0 +1,73 @@
+rules_version = '2';
+
+// =============================================================================
+// Assumed Data Model — Richy & Roshini Wedding Wall of Blessings
+// =============================================================================
+//
+// Collection: blessings
+// Document ID: {blessingId} (e.g., bless-{timestamp}-{hex} or bless-seed-{n})
+// Fields:
+//   - id: string (required, immutable, matches document ID)
+//   - name: string (required, 2..80 chars) - guest or family display name
+//   - message: string (required, 5..800 chars) - blessing or prayer text
+//   - relationship: string (optional, 0..80 chars) - relationship/group label
+//   - status: string (required, enum: ['pending', 'approved', 'rejected'])
+//   - createdAt: string (required, immutable, ISO 8601 UTC timestamp string)
+//
+// Access & Security Architecture:
+//   - No PII (email, phone, IP, address) is stored in `blessings`.
+//   - Next.js API routes (/api/blessings, /api/admin/blessings) handle
+//     validated submissions and admin moderation server-side via Google OAuth /
+//     Firebase Service Account credentials (which bypass Security Rules).
+//   - Direct client reads are restricted exclusively to approved blessings via
+//     single-document `get` or bounded `list` queries (limit 1..200) filtered
+//     by `status == 'approved'`.
+//   - All direct client writes (create, update, delete) are strictly denied.
+//   - All other collections and nested subcollections are denied by default.
+//
+// =============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // Helper Functions
+    // =========================================================================
+
+    // Verify a blessing document is explicitly approved for public display
+    function isApprovedBlessing() {
+      return resource.data.status == 'approved';
+    }
+
+    // Enforce bounded list queries (1..maxLimit) to prevent unbounded reads
+    function isBoundedQuery(maxLimit) {
+      return request.query.limit is int &&
+             request.query.limit > 0 &&
+             request.query.limit <= maxLimit;
+    }
+
+    // =========================================================================
+    // Collection Rules: /blessings/{blessingId}
+    // =========================================================================
+
+    match /blessings/{blessingId} {
+      // Single-document reads: allow only when the document exists and is approved
+      allow get: if resource != null && isApprovedBlessing();
+
+      // Collection queries: must filter `status == 'approved'` and specify a bounded limit
+      allow list: if isApprovedBlessing() && isBoundedQuery(200);
+
+      // Direct client writes (create, update, delete) are strictly denied;
+      // submissions and moderation execute server-side via Service Account auth.
+      allow write: if false;
+    }
+
+    // =========================================================================
+    // Default Deny Fallback (All Other Collections & Subcollections)
+    // =========================================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

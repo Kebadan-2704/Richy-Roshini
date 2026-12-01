@@ -2,7 +2,16 @@
 
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { MessageSquareHeart, Heart, Sparkles, Send, CheckCircle2, Wand2, Search, Filter } from "lucide-react";
+import {
+  MessageSquareHeart,
+  Heart,
+  Sparkles,
+  Send,
+  CheckCircle2,
+  Wand2,
+  Search,
+  Filter,
+} from "lucide-react";
 import confetti from "canvas-confetti";
 import { decodeLegacyEntities } from "@/lib/sanitizer";
 import AccessibleModal from "./AccessibleModal";
@@ -31,9 +40,9 @@ export default function WallOfBlessings() {
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const [showAiModal, setShowAiModal] = useState(false);
-  const [aiTone, setAiTone] = useState("Spiritual");
-  const [aiRel, setAiRel] = useState("Friend");
+  const [showTemplateModal, setShowTemplateModal] = useState(false);
+  const [templateTone, setTemplateTone] = useState("Spiritual");
+  const [templateRel, setTemplateRel] = useState("Friend");
 
   const fetchBlessings = async () => {
     try {
@@ -53,19 +62,22 @@ export default function WallOfBlessings() {
     fetchBlessings();
   }, []);
 
-  const handleGenerateAiPrayer = () => {
+  const handleApplyTemplatePrayer = () => {
     let generated = "";
-    if (aiTone === "Spiritual") {
-      generated = `May the Lord bless your holy union abundantly. As Richy and Dr. Roshini step into this sacred covenant, may His peace guard your hearts, His wisdom guide your decisions, and His unfailing love be the pillar of your home!`;
-    } else if (aiTone === "Warm") {
-      generated = `Sending our deepest love and warmest congratulations to Richy and Dr. Roshini! Seeing your joyful companionship is such a delight. Wishing you a lifetime of sweet memories and everlasting happiness!`;
+    if (templateTone === "Spiritual") {
+      generated =
+        "May the Lord bless your holy union abundantly. As Richy and Roshini step into this covenant, may His peace guard your hearts, His wisdom guide your decisions, and His unfailing love be the pillar of your home!";
+    } else if (templateTone === "Warm") {
+      generated =
+        "Sending our deepest love and warmest congratulations to Richy and Roshini! Seeing your joyful companionship is such a delight. Wishing you a lifetime of sweet memories and everlasting happiness!";
     } else {
-      generated = `Huge congratulations to Richy and Dr. Roshini! Wishing you a magnificent wedding celebration and a marriage filled with laughter, grace, and harmony. Can't wait to celebrate at TKV Palani Mahal!`;
+      generated =
+        "Huge congratulations to Richy and Roshini! Wishing you a magnificent wedding celebration and a marriage filled with laughter, grace, and harmony. Can't wait to celebrate at TKV Palani Mahal!";
     }
 
     setMessage(generated);
-    if (!relationship) setRelationship(aiRel);
-    setShowAiModal(false);
+    if (!relationship) setRelationship(templateRel);
+    setShowTemplateModal(false);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -140,8 +152,8 @@ export default function WallOfBlessings() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lilac-100 border border-gold-300 text-lilac-950 text-xs font-cinzel tracking-widest uppercase mb-3 shadow-sm font-semibold">
-            <MessageSquareHeart className="w-3.5 h-3.5 text-gold-700" />
-            Sacred Guestbook &amp; Prayers
+            <MessageSquareHeart className="w-3.5 h-3.5 text-gold-700" aria-hidden="true" />
+            Guestbook &amp; Prayers
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-bold text-lilac-950">
             A Wall Filled With Love &amp; Blessings
@@ -156,25 +168,25 @@ export default function WallOfBlessings() {
           <div className="lg:col-span-5 royal-parchment-card p-6 sm:p-8 relative overflow-hidden">
             <div className="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-gold-200/70">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-gold-500 to-gold-300 border border-gold-400 flex items-center justify-center text-white shadow-md shrink-0">
-                  <Heart className="w-5 h-5 fill-white" />
+                <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-gold-800 to-gold-600 border border-gold-400 flex items-center justify-center text-white shadow-md shrink-0">
+                  <Heart className="w-5 h-5 fill-white" aria-hidden="true" />
                 </div>
                 <div>
                   <h3 className="font-serif text-xl font-bold text-lilac-950">
                     Leave Your Blessing
                   </h3>
                   <p className="text-xs text-lilac-800">
-                    Share a prayer or wish for Richy &amp; Dr. Roshini
+                    Share a prayer or wish for Richy &amp; Roshini
                   </p>
                 </div>
               </div>
 
               <button
                 type="button"
-                onClick={() => setShowAiModal(true)}
-                className="px-3 py-1.5 bg-lilac-100 hover:bg-lilac-200 text-lilac-950 rounded-xl text-xs font-semibold flex items-center gap-1.5 border border-gold-400/70 shadow-sm transition shrink-0"
+                onClick={() => setShowTemplateModal(true)}
+                className="px-3.5 py-2 min-h-[44px] bg-lilac-100 hover:bg-lilac-200 text-lilac-950 rounded-xl text-xs font-semibold flex items-center gap-1.5 border border-gold-400/70 shadow-sm transition shrink-0"
               >
-                <Wand2 className="w-3.5 h-3.5 text-gold-700" /> Helper
+                <Wand2 className="w-3.5 h-3.5 text-gold-700" aria-hidden="true" /> Helper
               </button>
             </div>
 
@@ -184,7 +196,7 @@ export default function WallOfBlessings() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="p-6 bg-lilac-100 rounded-2xl border border-lilac-300 text-center"
               >
-                <CheckCircle2 className="w-10 h-10 text-emerald-700 mx-auto mb-2" />
+                <CheckCircle2 className="w-10 h-10 text-emerald-700 mx-auto mb-2" aria-hidden="true" />
                 <h4 className="font-serif font-bold text-lilac-950 text-base mb-1">
                   Heartfelt Thanks!
                 </h4>
@@ -192,7 +204,7 @@ export default function WallOfBlessings() {
                 <button
                   type="button"
                   onClick={() => setSubmitSuccess(null)}
-                  className="px-4 py-2 bg-lilac-900 text-pearl rounded-xl text-xs font-semibold hover:bg-lilac-950 transition"
+                  className="px-4 py-2.5 min-h-[44px] bg-lilac-900 text-pearl rounded-xl text-xs font-semibold hover:bg-lilac-950 transition"
                 >
                   Write Another Blessing
                 </button>
@@ -211,10 +223,12 @@ export default function WallOfBlessings() {
                     name="name"
                     type="text"
                     required
+                    minLength={2}
+                    maxLength={80}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Samuel & Family"
-                    className="w-full px-4 py-2.5 rounded-xl border border-lilac-300 bg-white text-sm text-lilac-950"
+                    className="w-full px-4 py-2.5 min-h-[44px] rounded-xl border border-lilac-300 bg-white text-sm text-lilac-950"
                   />
                 </div>
 
@@ -229,25 +243,33 @@ export default function WallOfBlessings() {
                     id="blessing-rel"
                     name="relationship"
                     type="text"
+                    maxLength={80}
                     value={relationship}
                     onChange={(e) => setRelationship(e.target.value)}
-                    placeholder="e.g. Target Colleague / Family Friend / Church"
-                    className="w-full px-4 py-2.5 rounded-xl border border-lilac-300 bg-white text-sm text-lilac-950"
+                    placeholder="e.g. Family Friend / Church / Colleague"
+                    className="w-full px-4 py-2.5 min-h-[44px] rounded-xl border border-lilac-300 bg-white text-sm text-lilac-950"
                   />
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="blessing-message"
-                    className="block text-xs font-cinzel tracking-wider text-lilac-950 uppercase font-bold mb-1"
-                  >
-                    Your Blessing or Prayer *
-                  </label>
+                  <div className="flex items-center justify-between mb-1">
+                    <label
+                      htmlFor="blessing-message"
+                      className="block text-xs font-cinzel tracking-wider text-lilac-950 uppercase font-bold"
+                    >
+                      Your Blessing or Prayer *
+                    </label>
+                    <span className="text-xs text-slateMuted font-sans tabular-nums">
+                      {message.length}/800
+                    </span>
+                  </div>
                   <textarea
                     id="blessing-message"
                     name="message"
                     rows={4}
                     required
+                    minLength={5}
+                    maxLength={800}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="May God bless your home with peace, everlasting joy..."
@@ -256,7 +278,10 @@ export default function WallOfBlessings() {
                 </div>
 
                 {submitError && (
-                  <p role="alert" className="text-xs text-rose-800 bg-rose-50 p-2.5 rounded-lg border border-rose-300 font-medium">
+                  <p
+                    role="alert"
+                    className="text-xs text-rose-800 bg-rose-50 p-2.5 rounded-lg border border-rose-300 font-medium"
+                  >
                     {submitError}
                   </p>
                 )}
@@ -264,22 +289,22 @@ export default function WallOfBlessings() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 bg-lilac-900 hover:bg-lilac-950 text-pearl font-serif font-semibold text-base tracking-wider rounded-xl shadow-md transition flex items-center justify-center gap-2 disabled:opacity-70"
+                  className="w-full py-3.5 min-h-[48px] bg-lilac-900 hover:bg-lilac-950 text-pearl font-serif font-semibold text-base tracking-wider rounded-xl shadow-md transition flex items-center justify-center gap-2 disabled:opacity-70"
                 >
                   {isSubmitting ? (
                     <>
-                      <Sparkles className="w-4 h-4 animate-spin text-gold-300" />
+                      <Sparkles className="w-4 h-4 animate-spin text-gold-300" aria-hidden="true" />
                       <span>Submitting...</span>
                     </>
                   ) : (
                     <>
-                      <Send className="w-4 h-4 text-gold-300" />
+                      <Send className="w-4 h-4 text-gold-300" aria-hidden="true" />
                       <span>Leave Your Blessing</span>
                     </>
                   )}
                 </button>
 
-                <p className="text-[11px] text-slateMuted text-center font-sans">
+                <p className="text-xs text-slateMuted text-center font-sans">
                   Blessings are reviewed respectfully before appearing publicly.
                 </p>
               </form>
@@ -290,14 +315,14 @@ export default function WallOfBlessings() {
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6 bg-white p-3 rounded-2xl border border-lilac-200 shadow-sm">
               <div className="relative flex-1 min-w-[200px]">
-                <Search className="w-4 h-4 text-slateMuted absolute left-3 top-2.5" />
+                <Search className="w-4 h-4 text-slateMuted absolute left-3 top-3.5" aria-hidden="true" />
                 <input
                   type="text"
                   aria-label="Search blessings by name or message"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search wishes by name or words..."
-                  className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-lilac-50 border border-lilac-200 text-xs text-lilac-950"
+                  className="w-full pl-9 pr-3 py-2 min-h-[44px] rounded-xl bg-lilac-50 border border-lilac-200 text-xs sm:text-sm text-lilac-950"
                 />
               </div>
 
@@ -307,25 +332,24 @@ export default function WallOfBlessings() {
                   aria-label="Filter blessings by relationship"
                   value={filterRel}
                   onChange={(e) => setFilterRel(e.target.value)}
-                  className="bg-lilac-50 border border-lilac-200 rounded-xl px-2.5 py-1.5 text-xs text-lilac-950 font-medium"
+                  className="bg-lilac-50 border border-lilac-200 rounded-xl px-3 py-2 min-h-[44px] text-xs text-lilac-950 font-medium"
                 >
                   <option value="all">All Blessings</option>
                   <option value="Church">Church &amp; Pastors</option>
                   <option value="Family">Family &amp; Elders</option>
-                  <option value="Target">Target Colleagues</option>
-                  <option value="Kinder">Kinder Trust</option>
+                  <option value="Friend">Friends &amp; Colleagues</option>
                 </select>
               </div>
             </div>
 
             {isLoading ? (
               <div className="p-12 text-center text-slateMuted">
-                <Sparkles className="w-6 h-6 animate-spin mx-auto mb-2 text-lilac-700" />
+                <Sparkles className="w-6 h-6 animate-spin mx-auto mb-2 text-lilac-700" aria-hidden="true" />
                 <p className="text-xs">Loading blessings wall...</p>
               </div>
             ) : filteredBlessings.length === 0 ? (
               <div className="bg-pearl p-12 text-center rounded-3xl border border-lilac-300 text-slateMuted">
-                <Heart className="w-8 h-8 mx-auto mb-2 text-lilac-400" />
+                <Heart className="w-8 h-8 mx-auto mb-2 text-lilac-400" aria-hidden="true" />
                 <p className="font-serif text-lg font-bold text-lilac-950">
                   {searchQuery || filterRel !== "all"
                     ? "No blessings match your filter."
@@ -359,7 +383,7 @@ export default function WallOfBlessings() {
                             {displayName}
                           </h4>
                           {displayRel && (
-                            <span className="text-[11px] text-gold-800 font-cinzel font-semibold block uppercase tracking-wider">
+                            <span className="text-xs text-gold-800 font-cinzel font-semibold block uppercase tracking-wider">
                               {displayRel}
                             </span>
                           )}
@@ -370,7 +394,7 @@ export default function WallOfBlessings() {
                         &ldquo;{displayMessage}&rdquo;
                       </p>
 
-                      <div className="mt-4 pt-2.5 border-t border-gold-200/50 flex items-center justify-between text-[11px] text-lilac-800">
+                      <div className="mt-4 pt-2.5 border-t border-gold-200/50 flex items-center justify-between text-xs text-lilac-800">
                         <span className="font-cinzel text-gold-800 font-semibold tracking-wider">
                           Prayer &amp; Blessing
                         </span>
@@ -391,17 +415,17 @@ export default function WallOfBlessings() {
         </div>
       </div>
 
-      {/* Accessible AI Blessing Assistant Modal */}
+      {/* Accessible Template Blessing Assistant Modal */}
       <AccessibleModal
-        isOpen={showAiModal}
-        onClose={() => setShowAiModal(false)}
-        labelledBy="ai-helper-title"
+        isOpen={showTemplateModal}
+        onClose={() => setShowTemplateModal(false)}
+        labelledBy="template-helper-title"
       >
         <div className="bg-pearl max-w-md w-full rounded-3xl p-6 border border-lilac-300 shadow-luxury text-center">
           <div className="w-12 h-12 rounded-2xl bg-lilac-200 mx-auto mb-3 flex items-center justify-center text-gold-700">
-            <Wand2 className="w-6 h-6" />
+            <Wand2 className="w-6 h-6" aria-hidden="true" />
           </div>
-          <h3 id="ai-helper-title" className="font-serif text-2xl font-bold text-lilac-950 mb-1">
+          <h3 id="template-helper-title" className="font-serif text-2xl font-bold text-lilac-950 mb-1">
             Blessing Writing Helper
           </h3>
           <p className="text-xs text-slateMuted mb-5">
@@ -418,9 +442,9 @@ export default function WallOfBlessings() {
                   <button
                     key={t}
                     type="button"
-                    onClick={() => setAiTone(t)}
-                    className={`py-2 rounded-xl text-xs font-semibold border transition ${
-                      aiTone === t
+                    onClick={() => setTemplateTone(t)}
+                    className={`py-2.5 min-h-[44px] rounded-xl text-xs font-semibold border transition ${
+                      templateTone === t
                         ? "bg-lilac-900 text-pearl border-lilac-950"
                         : "bg-white text-lilac-900 border-lilac-300 hover:bg-lilac-50"
                     }`}
@@ -433,22 +457,20 @@ export default function WallOfBlessings() {
 
             <div>
               <label
-                htmlFor="ai-rel-select"
+                htmlFor="template-rel-select"
                 className="block text-xs font-cinzel font-bold text-lilac-950 uppercase mb-1.5"
               >
                 Your Relationship
               </label>
               <select
-                id="ai-rel-select"
-                value={aiRel}
-                onChange={(e) => setAiRel(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-lilac-300 bg-white text-xs text-lilac-950"
+                id="template-rel-select"
+                value={templateRel}
+                onChange={(e) => setTemplateRel(e.target.value)}
+                className="w-full px-3 py-2.5 min-h-[44px] rounded-xl border border-lilac-300 bg-white text-xs text-lilac-950"
               >
-                <option value="Church Member">Church Member / Prayer Partner</option>
-                <option value="Family Friend">Family Friend / Relative</option>
-                <option value="Target Colleague">Target Colleague</option>
-                <option value="Kinder Trust Family">Kinder Trust Family</option>
-                <option value="Loving Cousin">Loving Cousin</option>
+                <option value="Church & Pastors">Church Member / Prayer Partner</option>
+                <option value="Family & Elders">Family Friend / Relative</option>
+                <option value="Friends & Colleagues">Friend / Colleague</option>
               </select>
             </div>
           </div>
@@ -456,17 +478,17 @@ export default function WallOfBlessings() {
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={() => setShowAiModal(false)}
-              className="w-1/2 py-2.5 bg-lilac-100 hover:bg-lilac-200 text-lilac-950 rounded-xl text-xs font-semibold transition"
+              onClick={() => setShowTemplateModal(false)}
+              className="w-1/2 py-2.5 min-h-[44px] bg-lilac-100 hover:bg-lilac-200 text-lilac-950 rounded-xl text-xs font-semibold transition"
             >
               Cancel
             </button>
             <button
               type="button"
-              onClick={handleGenerateAiPrayer}
-              className="w-1/2 py-2.5 bg-lilac-900 hover:bg-lilac-950 text-pearl rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5"
+              onClick={handleApplyTemplatePrayer}
+              className="w-1/2 py-2.5 min-h-[44px] bg-lilac-900 hover:bg-lilac-950 text-pearl rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5 text-gold-300" /> Apply Prayer
+              <Sparkles className="w-3.5 h-3.5 text-gold-300" aria-hidden="true" /> Apply Prayer
             </button>
           </div>
         </div>

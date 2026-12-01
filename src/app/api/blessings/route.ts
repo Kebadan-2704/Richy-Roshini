@@ -1,15 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { storage } from "@/lib/storage";
-import { sanitizeText, checkRateLimit } from "@/lib/sanitizer";
+import { checkRateLimit, sanitizeText } from "@/lib/sanitizer";
+import { getClientIp } from "@/lib/adminAuth";
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const blessings = await storage.getBlessings("approved");
     return NextResponse.json({
       success: true,
       blessings,
       total: blessings.length,
-      storageType: storage.isConfiguredWithSupabase ? "supabase" : "local_json",
     });
   } catch (error) {
     console.error("GET blessings error:", error);
@@ -21,49 +21,68 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const ip = getClientIp(request);
+  const rate = checkRateLimit(`blessings-post-${ip}`, 5, 60 * 1000);
+  if (!rate.success) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Too many submissions. Please wait a moment before sending another blessing.",
+      },
+      { status: 429 }
+    );
+  }
+
+  let body: { name?: unknown; message?: unknown; relationship?: unknown };
   try {
-    const ip =
-      request.headers.get("x-forwarded-for")?.split(",")[0] ||
-      request.headers.get("x-real-ip") ||
-      "anonymous-client";
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "Invalid JSON payload." },
+      { status: 400 }
+    );
+  }
 
-    const rate = checkRateLimit(ip, 5, 60 * 1000);
-    if (!rate.success) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Too many submissions. Please wait a moment before sending another blessing.",
-        },
-        { status: 429 }
-      );
-    }
+  const name = sanitizeText(typeof body.name === "string" ? body.name : "");
+  const message = sanitizeText(typeof body.message === "string" ? body.message : "");
+  const relationship = sanitizeText(typeof body.relationship === "string" ? body.relationship : "");
 
-    const body = await request.json();
-    const name = sanitizeText(body.name);
-    const message = sanitizeText(body.message);
-    const relationship = sanitizeText(body.relationship || "");
+  if (!name || name.length < 2) {
+    return NextResponse.json(
+      { success: false, error: "Please enter your name (at least 2 characters)." },
+      { status: 400 }
+    );
+  }
 
-    if (!name || name.length < 2) {
-      return NextResponse.json(
-        { success: false, error: "Please enter your name (at least 2 characters)." },
-        { status: 400 }
-      );
-    }
+  if (name.length > 80) {
+    return NextResponse.json(
+      { success: false, error: "Name is too long (maximum 80 characters)." },
+      { status: 400 }
+    );
+  }
 
-    if (!message || message.length < 5) {
-      return NextResponse.json(
-        { success: false, error: "Please write a heartfelt blessing message (at least 5 characters)." },
-        { status: 400 }
-      );
-    }
+  if (relationship.length > 80) {
+    return NextResponse.json(
+      { success: false, error: "Relationship note is too long (maximum 80 characters)." },
+      { status: 400 }
+    );
+  }
 
-    if (message.length > 800) {
-      return NextResponse.json(
-        { success: false, error: "Blessing message is too long (maximum 800 characters)." },
-        { status: 400 }
-      );
-    }
+  if (!message || message.length < 5) {
+    return NextResponse.json(
+      { success: false, error: "Please write a heartfelt blessing message (at least 5 characters)." },
+      { status: 400 }
+    );
+  }
 
+  if (message.length > 800) {
+    return NextResponse.json(
+      { success: false, error: "Blessing message is too long (maximum 800 characters)." },
+      { status: 400 }
+    );
+  }
+
+  try {
     const saved = await storage.addBlessing({
       name,
       message,
@@ -73,7 +92,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message:
-        "Thank you so much! Your blessing has been submitted with warmth and will be displayed on the Wall of Blessings once approved.",
+        "Thank you so much! Your blessing has been submitted with warmth and will appear on the Wall of Blessings once approved.",
       blessing: saved,
     });
   } catch (error) {

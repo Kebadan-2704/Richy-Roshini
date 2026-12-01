@@ -1,0 +1,10 @@
+{
+  "firestore": {
+    "database": "wedding-db",
+    "location": "asia-southeast1",
+    "edition": "ENTERPRISE",
+    "dataAccessMode": "FIRESTORE_NATIVE",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

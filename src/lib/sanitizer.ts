@@ -1,7 +1,7 @@
 /**
- * Input sanitization and security helpers
- * Note: React JSX auto-escapes rendered text, so we strip dangerous tags/control chars
- * instead of HTML-entity encoding '&' into '&amp;' at storage time.
+ * Input sanitization and bounded rate-limiting helpers.
+ * React JSX escapes rendered text safely, so we strip dangerous HTML tags
+ * and control characters rather than entity-encoding '&' on write.
  */
 
 export function sanitizeText(input: string): string {
@@ -29,8 +29,30 @@ export function validatePhone(phone: string): boolean {
   return /^(\+?\d{10,15})$/.test(cleaned);
 }
 
-// Simple in-memory rate limiter per IP address / key
-const rateLimitMap = new Map<string, { count: number; firstRequestTime: number }>();
+/** Neutralize spreadsheet formula prefixes (CWE-1236) before CSV export. */
+export function escapeCsvCell(value: string | number | undefined): string {
+  const str = decodeLegacyEntities(String(value ?? ""));
+  const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+// Bounded in-memory rate limiter with periodic expired-entry pruning
+const rateLimitMap = new Map<string, { count: number; expiresAt: number }>();
+const MAX_RATE_LIMIT_ENTRIES = 5000;
+
+function pruneExpiredEntries(now: number) {
+  if (rateLimitMap.size < MAX_RATE_LIMIT_ENTRIES) return;
+  rateLimitMap.forEach((rec, key) => {
+    if (now >= rec.expiresAt) {
+      rateLimitMap.delete(key);
+    }
+  });
+  while (rateLimitMap.size >= MAX_RATE_LIMIT_ENTRIES) {
+    const oldestKey = rateLimitMap.keys().next().value;
+    if (!oldestKey) break;
+    rateLimitMap.delete(oldestKey);
+  }
+}
 
 export function checkRateLimit(
   identifier: string,
@@ -38,15 +60,11 @@ export function checkRateLimit(
   windowMs = 60 * 1000
 ): { success: boolean; remaining: number } {
   const now = Date.now();
+  pruneExpiredEntries(now);
+
   const record = rateLimitMap.get(identifier);
-
-  if (!record) {
-    rateLimitMap.set(identifier, { count: 1, firstRequestTime: now });
-    return { success: true, remaining: maxRequests - 1 };
-  }
-
-  if (now - record.firstRequestTime > windowMs) {
-    rateLimitMap.set(identifier, { count: 1, firstRequestTime: now });
+  if (!record || now >= record.expiresAt) {
+    rateLimitMap.set(identifier, { count: 1, expiresAt: now + windowMs });
     return { success: true, remaining: maxRequests - 1 };
   }
 

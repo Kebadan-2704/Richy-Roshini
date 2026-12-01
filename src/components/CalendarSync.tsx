@@ -15,7 +15,7 @@ export default function CalendarSync() {
       `Wedding: ${weddingData.couple.groom.fullName} & ${weddingData.couple.bride.fullName}`
     );
     const details = encodeURIComponent(
-      `With praise and thanksgiving to God, Richy John Samuel and Dr Roshini invite you to celebrate their holy matrimony and reception at TKV Palani Mahal, Coimbatore.\n\nInvitation: ${siteUrl}`
+      `With praise and thanksgiving to God, Richy John Samuel and Roshini invite you to celebrate their holy matrimony and reception at TKV Palani Mahal, Coimbatore.\n\nInvitation: ${siteUrl}`
     );
     const location = encodeURIComponent(weddingData.event.venue.fullAddress);
 
@@ -29,38 +29,37 @@ export default function CalendarSync() {
   };
 
   return (
-    <div className="royal-parchment-card p-6 max-w-xl mx-auto mt-8 text-center">
-      <div className="flex items-center justify-center gap-2 mb-2 text-xs font-cinzel tracking-widest text-gold-700 font-bold uppercase">
-        <Calendar className="w-4 h-4 text-gold-700" />
-        Sync With Your Personal Calendar
+    <div className="max-w-lg mx-auto mt-6 px-4 py-3.5 sm:px-5 rounded-2xl bg-white/95 backdrop-blur-md border border-gold-300/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="flex items-center gap-2 text-xs font-cinzel tracking-[0.16em] text-gold-800 font-bold uppercase shrink-0">
+        <Calendar className="w-4 h-4 text-gold-700" aria-hidden="true" />
+        <span>Save the Date</span>
       </div>
-      <p className="text-xs text-lilac-900 mb-5 font-sans">
-        Save the holy solemnization and reception directly into your Google, Apple, or Outlook calendar.
-      </p>
 
-      <div className="flex flex-wrap items-center justify-center gap-3">
+      <div className="flex flex-wrap items-center justify-center gap-2.5 w-full sm:w-auto">
         <a
           href={getGoogleCalendarUrl()}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-5 py-2.5 bg-white hover:bg-lilac-50 text-lilac-950 border border-gold-400 rounded-xl text-xs font-semibold flex items-center gap-2 transition shadow-sm"
+          className="px-4 py-2.5 min-h-[44px] bg-lilac-50 hover:bg-lilac-100 text-lilac-950 border border-gold-400/80 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition"
         >
-          <Calendar className="w-3.5 h-3.5 text-gold-700" />
-          Google Calendar
+          <Calendar className="w-3.5 h-3.5 text-gold-700" aria-hidden="true" />
+          <span>Google Calendar</span>
         </a>
 
         <button
           type="button"
           onClick={handleDownloadIcs}
-          className="px-5 py-2.5 bg-lilac-900 hover:bg-lilac-950 text-pearl rounded-xl text-xs font-semibold flex items-center gap-2 transition shadow-md"
+          className="px-4 py-2.5 min-h-[44px] bg-lilac-900 hover:bg-lilac-950 text-pearl rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition shadow-sm"
         >
           {downloaded ? (
             <>
-              <Check className="w-3.5 h-3.5 text-emerald-300" /> Calendar File Saved!
+              <Check className="w-3.5 h-3.5 text-emerald-300" aria-hidden="true" />
+              <span>Saved!</span>
             </>
           ) : (
             <>
-              <Download className="w-3.5 h-3.5 text-gold-300" /> Apple &amp; Outlook (.ics)
+              <Download className="w-3.5 h-3.5 text-gold-300" aria-hidden="true" />
+              <span>Apple / Outlook</span>
             </>
           )}
         </button>
