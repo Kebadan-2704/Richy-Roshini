@@ -40,22 +40,25 @@ export default function GuestConcierge() {
               </p>
             </div>
 
-            <div className="flex flex-wrap sm:flex-nowrap gap-3 w-full md:w-auto">
-              <a
-                href={`tel:${weddingData.rsvp.whatsappNumber}`}
-                className="flex-1 sm:flex-initial px-5 py-3 min-h-[44px] rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-pearl text-xs font-semibold flex items-center justify-center gap-2 transition whitespace-nowrap"
-              >
-                <PhoneCall className="w-4 h-4 text-gold-300" aria-hidden="true" />
-                <span>Call {weddingData.rsvp.displayNumber}</span>
-              </a>
+            <div className="flex flex-wrap md:justify-end gap-2.5 w-full md:w-auto">
+              {weddingData.rsvp.contacts.map((contact) => (
+                <a
+                  key={contact.tel}
+                  href={`tel:${contact.tel}`}
+                  className="flex-1 sm:flex-initial px-4 py-3 min-h-[44px] rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-pearl text-xs font-semibold flex items-center justify-center gap-2 transition whitespace-nowrap"
+                >
+                  <PhoneCall className="w-4 h-4 text-gold-300 shrink-0" aria-hidden="true" />
+                  <span>Call {contact.display}</span>
+                </a>
+              ))}
 
               <a
-                href="https://wa.me/919791737727"
+                href={`https://wa.me/${weddingData.rsvp.whatsappNumber.replace(/\D/g, "")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 sm:flex-initial px-5 py-3 min-h-[44px] rounded-xl bg-gradient-to-r from-gold-300 to-gold-400 text-lilac-950 text-xs font-bold flex items-center justify-center gap-2 hover:opacity-95 transition whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>WhatsApp Desk</span>
               </a>
             </div>

@@ -228,8 +228,12 @@ export const weddingData = {
   ],
 
   rsvp: {
-    whatsappNumber: "+919791737727",
-    displayNumber: "+91 97917 37727",
+    whatsappNumber: "+916379737636",
+    displayNumber: "+91 63797 37636",
+    contacts: [
+      { tel: "+916379737636", display: "+91 63797 37636" },
+      { tel: "+917604944300", display: "+91 76049 44300" },
+    ],
   },
 
   music: {
