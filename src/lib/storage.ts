@@ -13,44 +13,7 @@ export interface Blessing {
   createdAt: string;
 }
 
-const initialBlessings: Blessing[] = [
-  {
-    id: "bless-seed-1",
-    name: "Rev. Vasanth Sathyanathan",
-    relationship: "Church & Pastors",
-    message:
-      "May the God of peace sanctify your union through and through. As you step into holy matrimony, may His grace be the anchor of your home and His love your guiding light.",
-    status: "approved",
-    createdAt: "2026-11-28T10:00:00.000Z",
-  },
-  {
-    id: "bless-seed-2",
-    name: "Pastor P. Christopher",
-    relationship: "Church & Pastors",
-    message:
-      "Rejoicing with Richy and Roshini on this blessed occasion! May your home be a sanctuary of faith, love, and heavenly joy for all generations.",
-    status: "approved",
-    createdAt: "2026-11-28T11:30:00.000Z",
-  },
-  {
-    id: "bless-seed-3",
-    name: "Loving Family & Elders",
-    relationship: "Family & Elders",
-    message:
-      "Our heartfelt prayers and abundant blessings to our dear Richy and Roshini. May your lives together reflect God's eternal love and everlasting happiness.",
-    status: "approved",
-    createdAt: "2026-11-29T09:15:00.000Z",
-  },
-  {
-    id: "bless-seed-4",
-    name: "Dear Friends & Well-Wishers",
-    relationship: "Friends & Colleagues",
-    message:
-      "Warmest congratulations to the wonderful couple! Wishing you a lifetime anchored in faith, laughter, and abundant grace.",
-    status: "approved",
-    createdAt: "2026-11-30T14:20:00.000Z",
-  },
-];
+const initialBlessings: Blessing[] = [];
 
 function cleanBlessing(b: Blessing): Blessing {
   return {

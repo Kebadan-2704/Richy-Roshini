@@ -32,12 +32,3 @@ CREATE POLICY "Allow service role full access to blessings"
     TO service_role
     USING (true)
     WITH CHECK (true);
-
--- 3. Initial Approved Blessings Seed
-INSERT INTO public.blessings (id, name, relationship, message, status, created_at)
-VALUES
-    ('bless-1', 'Rev. Vasanth Sathyanathan', 'Church & Pastors', 'May the God of peace sanctify your union through and through. As you step into holy matrimony, may His grace be the anchor of your home and His love your guiding light.', 'approved', now()),
-    ('bless-2', 'Pastor P. Christopher', 'Church & Pastors', 'Rejoicing with Richy and Roshini on this blessed occasion! May your home be a sanctuary of faith, love, and heavenly joy for all generations.', 'approved', now()),
-    ('bless-3', 'Loving Family & Elders', 'Family & Elders', 'Our heartfelt prayers and abundant blessings to our dear Richy and Roshini. May your lives together reflect God''s eternal love and everlasting happiness.', 'approved', now()),
-    ('bless-4', 'Dear Friends & Well-Wishers', 'Friends & Colleagues', 'Warmest congratulations to the wonderful couple! Wishing you a lifetime anchored in faith, laughter, and abundant grace.', 'approved', now())
-ON CONFLICT (id) DO NOTHING;
