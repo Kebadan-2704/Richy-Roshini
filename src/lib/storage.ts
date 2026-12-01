@@ -34,16 +34,28 @@ interface FirebaseCredentials {
   webApiKey?: string;
 }
 
+function stripWrappingQuotes(value: string | undefined): string {
+  if (!value) return "";
+  const trimmed = value.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 function getFirebaseCredentials(): FirebaseCredentials | null {
-  const rawJson = process.env.FIREBASE_SERVICE_ACCOUNT_KEY?.trim();
+  const rawJson = stripWrappingQuotes(process.env.FIREBASE_SERVICE_ACCOUNT_KEY);
   if (rawJson) {
     try {
       const parsed = JSON.parse(rawJson);
       if (parsed.project_id && parsed.client_email && parsed.private_key) {
         return {
-          projectId: parsed.project_id,
-          clientEmail: parsed.client_email,
-          privateKey: String(parsed.private_key).replace(/\\n/g, "\n"),
+          projectId: String(parsed.project_id).trim(),
+          clientEmail: String(parsed.client_email).trim(),
+          privateKey: String(parsed.private_key).replace(/\\n/g, "\n").trim(),
         };
       }
     } catch (err) {
@@ -52,11 +64,13 @@ function getFirebaseCredentials(): FirebaseCredentials | null {
   }
 
   const projectId =
-    process.env.FIREBASE_PROJECT_ID?.trim() ||
-    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim();
-  const clientEmail = process.env.FIREBASE_CLIENT_EMAIL?.trim();
-  const privateKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n").trim();
-  const webApiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY?.trim();
+    stripWrappingQuotes(process.env.FIREBASE_PROJECT_ID) ||
+    stripWrappingQuotes(process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID);
+  const clientEmail = stripWrappingQuotes(process.env.FIREBASE_CLIENT_EMAIL);
+  const privateKey = stripWrappingQuotes(process.env.FIREBASE_PRIVATE_KEY)
+    .replace(/\\n/g, "\n")
+    .trim();
+  const webApiKey = stripWrappingQuotes(process.env.NEXT_PUBLIC_FIREBASE_API_KEY);
 
   if (projectId && clientEmail && privateKey) {
     return { projectId, clientEmail, privateKey };
@@ -210,7 +224,7 @@ function readLocalBlessings(): Blessing[] {
 // Unified Storage API
 // -----------------------------------------------------------------------------
 const firebaseCreds = getFirebaseCredentials();
-const firebaseDatabaseId = process.env.FIREBASE_DATABASE_ID?.trim() || "(default)";
+const firebaseDatabaseId = stripWrappingQuotes(process.env.FIREBASE_DATABASE_ID) || "wedding-db";
 
 function buildFirestoreUrl(
   projectId: string,
@@ -309,6 +323,8 @@ export const storage = {
         cache: "no-store",
       });
       if (!res.ok) {
+        const detail = await res.text().catch(() => "");
+        console.error("Firebase addBlessing error:", res.status, detail);
         throw new Error(`Firebase addBlessing failed (${res.status})`);
       }
       return newBlessing;
