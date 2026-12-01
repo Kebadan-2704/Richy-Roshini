@@ -37,19 +37,6 @@ const nextConfig = {
         headers: securityHeaders,
       },
       {
-        source: "/admin",
-        headers: [
-          { key: "X-Frame-Options", value: "DENY" },
-          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
-        ],
-      },
-      {
-        source: "/stage-screen",
-        headers: [
-          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
-        ],
-      },
-      {
         source: "/api/(.*)",
         headers: [
           { key: "X-Frame-Options", value: "DENY" },

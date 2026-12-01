@@ -290,7 +290,7 @@ export const storage = {
     const newBlessing: Blessing = cleanBlessing({
       ...blessing,
       id: `bless-${Date.now()}-${crypto.randomBytes(3).toString("hex")}`,
-      status: "pending",
+      status: "approved",
       createdAt: new Date().toISOString(),
     });
 
@@ -320,7 +320,7 @@ export const storage = {
         name: newBlessing.name,
         message: newBlessing.message,
         relationship: newBlessing.relationship,
-        status: "pending",
+        status: "approved",
         created_at: newBlessing.createdAt,
       });
       if (error) {
@@ -334,68 +334,6 @@ export const storage = {
       list.unshift(newBlessing);
       atomicWriteJson(blessingsFile, list);
       return newBlessing;
-    });
-  },
-
-  async updateBlessingStatus(
-    id: string,
-    status: "approved" | "rejected" | "pending"
-  ): Promise<boolean> {
-    if (firebaseCreds) {
-      const auth = await getFirebaseAuthHeaders(firebaseCreds);
-      const url = buildFirestoreUrl(
-        firebaseCreds.projectId,
-        id,
-        "updateMask.fieldPaths=status",
-        auth.querySuffix
-      );
-      const res = await fetch(url, {
-        method: "PATCH",
-        headers: auth.headers,
-        body: JSON.stringify({ fields: { status: { stringValue: status } } }),
-        cache: "no-store",
-      });
-      return res.ok;
-    }
-
-    if (isSupabaseConfigured && supabase) {
-      const { error } = await supabase.from("blessings").update({ status }).eq("id", id);
-      return !error;
-    }
-
-    return withWriteLock(() => {
-      const list = readLocalBlessings();
-      const idx = list.findIndex((b) => b.id === id);
-      if (idx === -1) return false;
-      list[idx].status = status;
-      atomicWriteJson(blessingsFile, list);
-      return true;
-    });
-  },
-
-  async deleteBlessing(id: string): Promise<boolean> {
-    if (firebaseCreds) {
-      const auth = await getFirebaseAuthHeaders(firebaseCreds);
-      const url = buildFirestoreUrl(firebaseCreds.projectId, id, undefined, auth.querySuffix);
-      const res = await fetch(url, {
-        method: "DELETE",
-        headers: auth.headers,
-        cache: "no-store",
-      });
-      return res.ok;
-    }
-
-    if (isSupabaseConfigured && supabase) {
-      const { error } = await supabase.from("blessings").delete().eq("id", id);
-      return !error;
-    }
-
-    return withWriteLock(() => {
-      const list = readLocalBlessings();
-      const filtered = list.filter((b) => b.id !== id);
-      if (filtered.length === list.length) return false;
-      atomicWriteJson(blessingsFile, filtered);
-      return true;
     });
   },
 };

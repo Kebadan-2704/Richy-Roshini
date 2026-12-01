@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { storage } from "@/lib/storage";
-import { checkRateLimit, sanitizeText } from "@/lib/sanitizer";
-import { getClientIp } from "@/lib/adminAuth";
+import { checkRateLimit, getClientIp, sanitizeText } from "@/lib/sanitizer";
 
 export async function GET() {
   try {
@@ -92,7 +91,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message:
-        "Thank you so much! Your blessing has been submitted with warmth and will appear on the Wall of Blessings once approved.",
+        "Thank you so much! Your blessing has been added to the Wall of Blessings.",
       blessing: saved,
     });
   } catch (error) {

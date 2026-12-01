@@ -1,3 +1,5 @@
+import { NextRequest } from "next/server";
+
 /**
  * Input sanitization and bounded rate-limiting helpers.
  * React JSX escapes rendered text safely, so we strip dangerous HTML tags
@@ -29,11 +31,13 @@ export function validatePhone(phone: string): boolean {
   return /^(\+?\d{10,15})$/.test(cleaned);
 }
 
-/** Neutralize spreadsheet formula prefixes (CWE-1236) before CSV export. */
-export function escapeCsvCell(value: string | number | undefined): string {
-  const str = decodeLegacyEntities(String(value ?? ""));
-  const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
-  return `"${safe.replace(/"/g, '""')}"`;
+/** Extract best-effort client IP from reverse proxy headers for rate limiting. */
+export function getClientIp(request: NextRequest): string {
+  return (
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip")?.trim() ||
+    "anonymous-client"
+  );
 }
 
 // Bounded in-memory rate limiter with periodic expired-entry pruning

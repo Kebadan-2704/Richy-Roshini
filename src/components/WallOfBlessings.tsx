@@ -110,6 +110,7 @@ export default function WallOfBlessings() {
       setName("");
       setMessage("");
       setRelationship("");
+      await fetchBlessings();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "An error occurred.";
       setSubmitError(msg);
@@ -305,7 +306,7 @@ export default function WallOfBlessings() {
                 </button>
 
                 <p className="text-xs text-slateMuted text-center font-sans">
-                  Blessings are reviewed respectfully before appearing publicly.
+                  Your blessing will appear immediately on the Wall of Blessings.
                 </p>
               </form>
             )}
