@@ -57,17 +57,16 @@ export default function FamilySection() {
             With best compliments from
           </p>
           <div className="space-y-2">
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-lilac-950">
-              Lydia Grace Priscilla - Shajar Stelin
-            </h3>
-            <div className="w-10 h-[1px] bg-gold-400 mx-auto my-2" aria-hidden="true" />
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-lilac-950">
-              Dr. Keran Susan
-            </h3>
-            <div className="w-10 h-[1px] bg-gold-400 mx-auto my-2" aria-hidden="true" />
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-lilac-950">
-              Sanjay Samuel
-            </h3>
+            {weddingData.event.compliments.map((person, index) => (
+              <React.Fragment key={person.name}>
+                {index > 0 && (
+                  <div className="w-10 h-[1px] bg-gold-400 mx-auto my-2" aria-hidden="true" />
+                )}
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-lilac-950">
+                  {person.name}
+                </h3>
+              </React.Fragment>
+            ))}
           </div>
         </div>
       </div>

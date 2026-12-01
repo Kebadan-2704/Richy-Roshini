@@ -15,9 +15,6 @@ export default function GuestConcierge() {
       className="py-16 sm:py-20 px-4 sm:px-6 bg-pearl/65 relative overflow-hidden scroll-mt-24"
     >
       <div className="max-w-5xl mx-auto text-center mb-10">
-        <span className="text-xs uppercase tracking-[0.25em] text-gold-700 block mb-2 font-bold">
-          Global Fellowship &amp; Assistance
-        </span>
         <h2 className="font-serif text-3xl sm:text-4xl font-bold text-lilac-950 mb-3">
           Guest Assistance
         </h2>
@@ -34,9 +31,6 @@ export default function GuestConcierge() {
         <div className="bg-gradient-to-r from-lilac-950 via-lilac-900 to-lilac-950 rounded-3xl p-6 sm:p-9 text-pearl shadow-xl border border-gold-400/40">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="max-w-xl">
-              <span className="text-xs uppercase tracking-widest text-gold-300 font-bold block mb-1.5">
-                Direct Family &amp; Wedding Desk
-              </span>
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-pearl mb-2">
                 Questions About Travel or Accommodation?
               </h3>

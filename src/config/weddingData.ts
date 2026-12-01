@@ -102,7 +102,7 @@ export const weddingData = {
     },
     compliments: [
       { name: "Lydia Grace Priscilla - Shajar Stelin" },
-      { name: "Dr. Keran Susan" },
+      { name: "Keran Susan" },
       { name: "Sanjay Samuel" },
     ],
   },
@@ -181,13 +181,6 @@ export const weddingData = {
       title: "Richy & Roshini festive attire",
       caption: "",
       src: "/images/gallery/couple_ivory_maroon.webp",
-      aspect: "portrait",
-    },
-    {
-      id: "photo-5",
-      title: "Richy & Roshini outdoor memory",
-      caption: "",
-      src: "/images/gallery/couple_outdoor_smile.webp",
       aspect: "portrait",
     },
     {
