@@ -13,7 +13,11 @@ import {
   Filter,
 } from "lucide-react";
 import confetti from "canvas-confetti";
-import { decodeLegacyEntities } from "@/lib/sanitizer";
+import {
+  decodeLegacyEntities,
+  MAX_BLESSING_MESSAGE_LENGTH,
+  MIN_BLESSING_MESSAGE_LENGTH,
+} from "@/lib/sanitizer";
 import AccessibleModal from "./AccessibleModal";
 
 interface Blessing {
@@ -261,7 +265,7 @@ export default function WallOfBlessings() {
                       Your Blessing or Prayer *
                     </label>
                     <span className="text-xs text-slateMuted font-sans tabular-nums">
-                      {message.length}/800
+                      {message.length}/{MAX_BLESSING_MESSAGE_LENGTH}
                     </span>
                   </div>
                   <textarea
@@ -269,8 +273,8 @@ export default function WallOfBlessings() {
                     name="message"
                     rows={4}
                     required
-                    minLength={5}
-                    maxLength={800}
+                    minLength={MIN_BLESSING_MESSAGE_LENGTH}
+                    maxLength={MAX_BLESSING_MESSAGE_LENGTH}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="May God bless your home with peace, everlasting joy..."
@@ -391,7 +395,7 @@ export default function WallOfBlessings() {
                         </div>
                       </div>
 
-                      <p className="font-serif italic text-xs sm:text-sm text-lilac-950 leading-relaxed">
+                      <p className="font-serif italic text-xs sm:text-sm text-lilac-950 leading-relaxed break-words">
                         &ldquo;{displayMessage}&rdquo;
                       </p>
 

@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { storage } from "@/lib/storage";
-import { checkRateLimit, getClientIp, sanitizeText } from "@/lib/sanitizer";
+import {
+  checkRateLimit,
+  getClientIp,
+  MAX_BLESSING_MESSAGE_LENGTH,
+  MIN_BLESSING_MESSAGE_LENGTH,
+  sanitizeText,
+} from "@/lib/sanitizer";
 
 export async function GET() {
   try {
@@ -67,16 +73,22 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (!message || message.length < 5) {
+  if (!message || message.length < MIN_BLESSING_MESSAGE_LENGTH) {
     return NextResponse.json(
-      { success: false, error: "Please write a heartfelt blessing message (at least 5 characters)." },
+      {
+        success: false,
+        error: `Please write a heartfelt blessing message (at least ${MIN_BLESSING_MESSAGE_LENGTH} characters).`,
+      },
       { status: 400 }
     );
   }
 
-  if (message.length > 800) {
+  if (message.length > MAX_BLESSING_MESSAGE_LENGTH) {
     return NextResponse.json(
-      { success: false, error: "Blessing message is too long (maximum 800 characters)." },
+      {
+        success: false,
+        error: `Blessing message is too long (maximum ${MAX_BLESSING_MESSAGE_LENGTH} characters).`,
+      },
       { status: 400 }
     );
   }

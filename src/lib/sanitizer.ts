@@ -1,4 +1,7 @@
-import { NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
+
+export const MIN_BLESSING_MESSAGE_LENGTH = 5;
+export const MAX_BLESSING_MESSAGE_LENGTH = 2000;
 
 /**
  * Input sanitization and bounded rate-limiting helpers.

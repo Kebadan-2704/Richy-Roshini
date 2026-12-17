@@ -9,15 +9,15 @@ rules_version = '2';
 // Fields:
 //   - id: string (required, immutable, matches document ID)
 //   - name: string (required, 2..80 chars) - guest or family display name
-//   - message: string (required, 5..800 chars) - blessing or prayer text
+//   - message: string (required, 5..2000 chars) - blessing or prayer text
 //   - relationship: string (optional, 0..80 chars) - relationship/group label
 //   - status: string (required, enum: ['pending', 'approved', 'rejected'])
 //   - createdAt: string (required, immutable, ISO 8601 UTC timestamp string)
 //
 // Access & Security Architecture:
 //   - No PII (email, phone, IP, address) is stored in `blessings`.
-//   - Next.js API routes (/api/blessings, /api/admin/blessings) handle
-//     validated submissions and admin moderation server-side via Google OAuth /
+//   - Next.js API route (/api/blessings) handles validated submissions and
+//     approved reads server-side via Google OAuth /
 //     Firebase Service Account credentials (which bypass Security Rules).
 //   - Direct client reads are restricted exclusively to approved blessings via
 //     single-document `get` or bounded `list` queries (limit 1..200) filtered

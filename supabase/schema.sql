@@ -6,7 +6,7 @@
 CREATE TABLE IF NOT EXISTS public.blessings (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL CHECK (char_length(name) BETWEEN 2 AND 80),
-    message TEXT NOT NULL CHECK (char_length(message) BETWEEN 5 AND 800),
+    message TEXT NOT NULL CHECK (char_length(message) BETWEEN 5 AND 2000),
     relationship TEXT CHECK (relationship IS NULL OR char_length(relationship) <= 80),
     status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
